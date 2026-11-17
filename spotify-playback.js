@@ -130,7 +130,7 @@
         if(!confirmed && performance.now()<target.until)return;
         this.seekTarget=null;
       }
-      if (!matches) { this.paused=true;this.emit('pause');return; }
+      if (!matches) { this.last=null;this.paused=true;this.emit('waiting');return; }
       // Ignore a delayed playing event after the user explicitly paused.
       if(this.intent==='pause' && !state.paused)return;
       this.currentTime=state.position/1000;this.duration=state.duration/1000;
@@ -152,19 +152,38 @@
       if(version!==this.version)return;
       return this.enqueue(async()=>{
         if(version!==this.version)return;
-        if (this.last?.src===src && !this.ended) await this.player.resume();
-        else {
-          this.last=null;this.ended=false;
-          const access=await token();
-          const response=await fetch('https://api.spotify.com/v1/me/player/play?device_id='+encodeURIComponent(this.device),{
-            method:'PUT',headers:{Authorization:'Bearer '+access,'Content-Type':'application/json'},
-            body:JSON.stringify({uris:[src],position_ms:0})
-          });
-          if(!response.ok){
-            if(response.status===401){credentials=null;sessionStorage.removeItem(key);}
-            throw Error(response.status===403?'Spotify denied playback. Check Premium and app access in the Dashboard.':
-              'Spotify playback failed ('+response.status+'). Click the record to retry.');
-          }
+        // A cached `last` state cannot prove which song Spotify will resume.
+        // Always address the requested URI, and only resume a freshly verified position.
+        const state=await this.player.getCurrentState();
+        if(version!==this.version)return;
+        const track=state?.track_window?.current_track;
+        const matches=track?.uri===src || track?.linked_from?.uri===src || track?.linked_from_uri===src;
+        const position=matches && !this.ended ? state.position : 0;
+        this.last=null;this.ended=false;this.paused=true;this.emit('waiting');
+        const access=await token();
+        if(version!==this.version)return;
+        const response=await fetch('https://api.spotify.com/v1/me/player/play?device_id='+encodeURIComponent(this.device),{
+          method:'PUT',headers:{Authorization:'Bearer '+access,'Content-Type':'application/json'},
+          body:JSON.stringify({uris:[src],position_ms:position})
+        });
+        if(!response.ok){
+          if(response.status===401){credentials=null;sessionStorage.removeItem(key);}
+          if(version===this.version)await this.player.pause();
+          throw Error('Spotify playback failed ('+response.status+'). Click the record to retry.');
+        }
+        // HTTP success only acknowledges the command. Wait for the actual song.
+        const deadline=performance.now()+8000;
+        while(version===this.version && performance.now()<deadline){
+          const actual=await this.player.getCurrentState();
+          if(version!==this.version)return;
+          const playingTrack=actual?.track_window?.current_track;
+          const confirmed=playingTrack?.uri===src || playingTrack?.linked_from?.uri===src || playingTrack?.linked_from_uri===src;
+          if(confirmed && !actual.paused){this.accept(actual);return;}
+          await new Promise(resolve=>setTimeout(resolve,100));
+        }
+        if(version===this.version){
+          await this.player.pause();
+          throw Error('Playback did not reach the selected song. Click the record to retry.');
         }
       });
     }
@@ -186,7 +205,7 @@
       const version=++this.version;this.intent='pause';this.paused=true;
       this.emit('pause');
       this.enqueue(()=>{
-        if(version!==this.version)return;
+        // Keep this stop ahead of the next play, even when its intent is newer.
         return this.device?this.player.pause():undefined;
       }).catch(error=>{if(version===this.version)this.fail(error);});
     }
