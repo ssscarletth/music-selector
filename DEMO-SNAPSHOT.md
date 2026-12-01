@@ -1,15 +1,16 @@
-# Teacher demo — 2026-11-17
+# Music demo — 2026-11-30
 
-Saved after the classroom experience, before further Master Slider exploration.
+Run `python3 serve.py --slider`, then open http://127.0.0.1:8000/.
 
-Run locally on macOS with `python3 serve.py --slider`, then open http://127.0.0.1:8000/.
-Connect the Metro ESP32-S3 via USB and choose Controls → ··· → Connect USB.
-Close Arduino Serial Monitor while using the bridge. Firmware source is in `firmware/slider_test/`.
-The USB bridge is local; GitHub Pages alone cannot read the physical slider.
+- Compact bottom-right control panel (82% scale), opened on click.
+- Three vertical sliders with parallel visual explanations; Year above and Day below Lookback.
+- Intervention level 2 shows persistent play indicators on upcoming selectable tracks; level 3 is read-only.
+- Master mode is the default: individual sliders display results but cannot be adjusted directly.
+- Master and Try Another return to Master mode.
+- Connect USB and Manual demo use fixed labels and selected colors. No USB status text.
+- Selecting USB disables and deselects Manual demo. Disconnecting restores its availability.
+- Manual demo explicitly enables individual slider input while USB is off.
+- USB remains local-only; Wi-Fi is not implemented.
+- Includes previously saved playback and delayed control-change behavior.
 
-Master range: 70–300. Lookback has five levels (20 points each); Intervention and Filtering have four (25 points each). Filtering at maximum retains no alternatives.
-Dragging keeps the current song playing; a changed Lookback is committed after one second without accepted movement.
-Try Another prefers three changed controls, requires at least two, and changes any control that stayed fixed on the preceding attempt. It prefers ±5 points, widening to the closest feasible total when needed. Endpoints remain fixed.
-Spotify playback explicitly selects the track URI and waits for player confirmation.
-
-Validation: JavaScript syntax, playback request ordering and URI matching; 6,870 randomized Try Another transitions; delayed playback commit; Safari local playback checks.
+Validation: browser checks of layout, intervention indicators, manual unlock, USB lock, and Try Another while locked. Hardware was not connected during the latest UI checks.

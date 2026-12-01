@@ -204,9 +204,9 @@
     pause() {
       const version=++this.version;this.intent='pause';this.paused=true;
       this.emit('pause');
-      this.enqueue(()=>{
+      this.enqueue(async()=>{
         // Keep this stop ahead of the next play, even when its intent is newer.
-        return this.device?this.player.pause():undefined;
+        if(this.device && await this.player.getCurrentState())return this.player.pause();
       }).catch(error=>{if(version===this.version)this.fail(error);});
     }
   }
