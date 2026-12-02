@@ -5,7 +5,7 @@ window.createEsp32Usb = function ({button,onValue,onConnection}) {
  try {const v=JSON.parse(localStorage.getItem('music-slider-calibration-v1'));if(v&&Number.isFinite(v.low)&&Number.isFinite(v.high)&&Math.abs(v.low-v.high)>=100){low=v.low;high=v.high;calibrated=true}}catch{}
  const controls=document.createElement('div');controls.className='usb-controls';controls.style.cssText='display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12px';
  controls.innerHTML='<button type="button" data-calibrate>Calibrate slider</button><button type="button" data-capture hidden>Record bottom</button><button type="button" data-cancel hidden>Cancel</button><span role="status" aria-live="polite"></span>';
- button.parentElement.after(controls);
+ document.getElementById('manualDemo').after(controls);
  const cal=controls.querySelector('[data-calibrate]'),capture=controls.querySelector('[data-capture]'),cancel=controls.querySelector('[data-cancel]'),status=controls.querySelector('[role=status]');
  function paint(){button.disabled=busy;button.textContent=busy?'Please wait…':port?'Disconnect USB':'Connect USB';button.setAttribute('aria-pressed',String(!!port));cal.hidden=false;cal.disabled=busy||!port}
  function resetCalibration(){stage=0;capture.hidden=cancel.hidden=true}
