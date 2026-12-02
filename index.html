@@ -835,6 +835,7 @@ body[data-mode="1"] #queueSongs .songText{min-width:0}
 /* Language is quiet metadata, before artwork; actions remain on the right. */
 #queueSongs{--queue-secondary:#969fa9}
 #queueSongs .song small,#queueSongs .queueLanguage{color:var(--queue-secondary)}
+#queueSongs .queueLanguage .matches-preference{color:#dafa88}
 #queueSongs .queueLanguage{flex:0 0 22px;width:22px;text-align:center;font-size:12px;font-weight:400;line-height:1.5;cursor:default}
 
 /* Give the preference choices and primary action more presence. */
@@ -1239,7 +1240,7 @@ updateQueueBatch();
 renderAlternatives(c);
 
 const queueElement = $('queueSongs');
-const batchKey = a+':'+queueBatch.map(item => item.track.id).join('|');
+const batchKey = familiarLanguages.join(',')+':'+a+':'+queueBatch.map(item => item.track.id).join('|');
 
 /* 只有换了一批歌曲，才重新生成列表 */
 if (queueElement.dataset.batchKey !== batchKey) {
@@ -1247,7 +1248,7 @@ if (queueElement.dataset.batchKey !== batchKey) {
     .map(({ track }, i) => `
       <div class="queueRow" data-queue-track="${track.id}">
         <span class="queueMarker" aria-hidden="true">▶</span>
-        <span class="queueLanguage" title="${escapeHtml(languageLabel(track))}" aria-label="Language: ${escapeHtml(languageLabel(track))}">${track.languages.map(code=>languageGlyphs[code]||'—').join('/')}</span>
+        <span class="queueLanguage" title="${escapeHtml(languageLabel(track))}" aria-label="Language: ${escapeHtml(languageLabel(track))}">${track.languages.map(code=>`<span class="${familiarLanguages.includes(code)?'matches-preference':''}" title="${escapeHtml(languageNames[code]||code)}${familiarLanguages.includes(code)?' · Your usual listening preference':''}">${languageGlyphs[code]||'—'}</span>`).join('/')}</span>
         ${song(track, i, a<2)}
         ${a===0&&i>0?`<button type="button" class="reorderHandle" data-reorder="${track.id}" aria-label="Reorder ${escapeHtml(track.title)}. Use arrow up or down." title="Drag to reorder · ↑ / ↓">⠿</button>`:''}
       </div>
