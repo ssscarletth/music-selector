@@ -1,0 +1,227 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Room for intention</title></head><body><div id="intention-ring">
+<style>
+#intention-ring {font:14px/1.45 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#262521;background:#f7f9fc;border-radius:18px;overflow:hidden;color-scheme:light}
+#intention-ring * {box-sizing:border-box}
+#intention-ring .heading {padding:25px 28px 0;display:flex;justify-content:space-between;gap:20px;padding-right:100px}
+#intention-ring .eyebrow {font-size:11px;letter-spacing:2px;color:#77756d}
+#intention-ring h2 {font-size:23px;font-weight:400;letter-spacing:-.7px;margin:7px 0 0}
+#intention-ring .art {display:block;width:100%;height:auto;aspect-ratio:1.58}
+#intention-ring .ends {display:flex;justify-content:space-between;gap:20px;padding:0 28px 22px;font-size:11px;color:#77756d;letter-spacing:.4px}
+#intention-ring .panel {background:#eae8e1;border-top:1px solid #dbd8d0;padding:24px 28px;display:grid;grid-template-columns:1.15fr 2fr;gap:25px}
+#intention-ring .main {display:grid;grid-template-columns:1fr 50px;gap:12px;border-right:1px solid #cfccc3;padding-right:22px}
+#intention-ring .label {font-size:12px;font-weight:500}
+#intention-ring .small {font-size:11px;color:#79766e;margin-top:5px}
+#intention-ring .value {font-size:25px;letter-spacing:-1px;font-variant-numeric:tabular-nums;margin-top:18px}
+#intention-ring .value small {font-size:12px;letter-spacing:0;color:#77756d}
+#intention-ring .faders {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#intention-ring .channel {text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;min-width:0}
+#intention-ring .channel .label {min-height:34px}
+#intention-ring .rail {height:146px;display:flex;align-items:center;justify-content:center;position:relative;width:44px;background:repeating-linear-gradient(to top,transparent 0px,transparent 14px,#c9c5ba 14px,#c9c5ba 15px) center/30px 100% no-repeat}
+#intention-ring input[type=range] {writing-mode:vertical-lr;direction:rtl;width:32px;height:146px;margin:0;appearance:none;background:transparent;cursor:ns-resize}
+#intention-ring input[type=range]::-webkit-slider-runnable-track {width:4px;background:#b7b3a9;border-radius:3px}
+#intention-ring input[type=range]::-webkit-slider-thumb {appearance:none;width:30px;height:17px;background:linear-gradient(#f9f8f4 0 44%,#8f8a7d 44% 53%,#f0eee7 53%);border:1px solid #c1bdb3;border-radius:3px;margin-left:-13px;box-shadow:0 2px 4px #0002}
+#intention-ring input[type=range]::-moz-range-track {width:4px;background:#b7b3a9}
+#intention-ring input[type=range]::-moz-range-thumb {width:30px;height:17px;background:#f4f2ec;border:1px solid #9c978c;border-radius:3px}
+#intention-ring .main input::-webkit-slider-thumb {background:linear-gradient(#38372f 0 44%,#d5d1c4 44% 53%,#38372f 53%);border-color:#24231f}
+#intention-ring .reading {font-size:11px;color:#625f56;font-variant-numeric:tabular-nums}
+#intention-ring .footer {padding:12px 28px;font-size:11px;display:flex;justify-content:space-between;gap:16px;color:#77756d}
+@media(max-width:480px){#intention-ring .panel {grid-template-columns:1fr;padding:20px;gap:22px}#intention-ring .main {border-right:0;border-bottom:1px solid #cfccc3;padding:0 0 20px;grid-template-columns:1fr 44px}#intention-ring .main .rail,#intention-ring .main input {height:110px}#intention-ring .heading {padding-left:20px}#intention-ring h2 {font-size:21px}#intention-ring .art {aspect-ratio:1.25}#intention-ring .ends {padding:0 20px 18px}#intention-ring .footer {padding:12px 20px}}
+#intention-ring .motion-toggle {font:inherit;color:#514d43;border:1px solid #c9c5ba;border-radius:4px;background:transparent;padding:3px 9px;cursor:pointer}
+#intention-ring .footer {align-items:center;flex-wrap:wrap}
+#intention-ring .heading,
+#intention-ring .ends,
+#intention-ring .label,
+#intention-ring .small,
+#intention-ring .value,
+#intention-ring .reading,
+#intention-ring .footer > span {display:none !important}
+#intention-ring .main > div:first-child {display:none}
+#intention-ring .panel {grid-template-columns:1fr 3fr;gap:20px;padding:25px 35px}
+#intention-ring .main {display:flex;justify-content:center;padding:0 20px 0 0;border-bottom:0;border-right:1px solid #cfccc3}
+#intention-ring .channel {gap:0}
+#intention-ring .main .rail,#intention-ring .main input {height:146px}
+#intention-ring .footer {justify-content:flex-end;padding:6px 16px 12px}
+#intention-ring .motion-toggle {width:36px;height:30px;display:flex;align-items:center;justify-content:center;font-size:0;border:0;padding:0}
+#intention-ring .motion-toggle::before {content:'';display:block;width:10px;height:12px;background:linear-gradient(to right,#625f56 0 30%,transparent 30% 70%,#625f56 70%)}
+#intention-ring .motion-toggle[aria-pressed=true]::before {width:0;height:0;border-top:6px solid transparent;border-bottom:6px solid transparent;border-left:10px solid #625f56;background:none}
+@media(max-width:480px){#intention-ring .panel {padding:22px 14px;gap:12px}#intention-ring .main {padding-right:12px}}
+</style>
+<div class="heading"><div><div class="eyebrow">MOMENTARY INTENTIONS</div><h2>Room for the unformed</h2></div></div>
+<svg class="art" viewBox="0 0 760 480" role="img" aria-label="中央为持续旋转的黑胶唱片，唱臂的唱针落在唱片上。外围保留原环形的起伏与层叠；最低为全黑，空间增加后颜色逐步增多、外围弥散。"><defs></defs><g class="bubbles"></g></svg>
+<div class="ends"><span>笃定 · 清晰 · 一致</span><span>开放 · 即兴 · 尚在形成</span></div>
+<div class="footer"><span>版本 02 / 黑胶与弥散</span><span class="status" aria-live="polite">主控联动</span><button class="motion-toggle" type="button" aria-pressed="false">暂停 motion</button></div>
+<script>
+(()=>{
+const root=document.getElementById('intention-ring'), ns='http://www.w3.org/2000/svg';
+const svg=root.querySelector('svg'),defs=svg.querySelector('defs'),layer=svg.querySelector('.bubbles');
+const state={room:53,lookback:47,intervention:47,filtering:47};
+const shown={...state};
+function el(tag,attrs,parent){const e=document.createElementNS(ns,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent.appendChild(e);return e}
+const spots=[[380,240,106]];
+const colors=['#f6ac23','#f16b22','#20b6a1','#438dd9','#8d67cf','#e26d97'];
+const paletteKeys=[
+[0,['#f6ac23','#f16b22','#20b6a1','#438dd9','#8d67cf','#e26d97']],
+[.38,['#f0a43d','#f06b43','#49b9ad','#65acdf','#9870d9','#dd78aa']],
+[.7,['#f06b43','#e8b94c','#72b9a1','#65acdf','#7c59dc','#d960a4']],
+[1,['#f47756','#efc159','#57c5b0','#65b6ed','#9467e8','#e369b4']]
+];
+function paletteAt(v){let k=0;while(k<paletteKeys.length-2&&v>paletteKeys[k+1][0])k++;const a=paletteKeys[k],b=paletteKeys[k+1],f=clamp((v-a[0])/(b[0]-a[0]));return a[1].map((hex,j)=>{const x=hex.slice(1).match(/../g).map(z=>parseInt(z,16)),y=b[1][j].slice(1).match(/../g).map(z=>parseInt(z,16));return 'rgb('+x.map((n,c)=>Math.round(n+(y[c]-n)*f)).join(',')+')'})}
+
+const clamp=x=>Math.max(0,Math.min(1,x));
+function shape(r,i,t){
+const points=Array.from({length:16},(_,j)=>{const a=j*Math.PI/8;const rr=r*(1+.16*Math.sin(3*a+t*.7+i*1.7)+.09*Math.cos(4*a-t*.47+i)+.06*Math.sin(2*a+t*.31));return [Math.cos(a)*rr,Math.sin(a)*rr]});
+let d='';points.forEach((p,j)=>{const n=points[(j+1)%16],prev=points[(j+15)%16];if(!j)d=`M ${(prev[0]+p[0])/2} ${(prev[1]+p[1])/2}`;d+=` Q ${p[0]} ${p[1]} ${(p[0]+n[0])/2} ${(p[1]+n[1])/2}`});return d+' Z';
+}
+function filter(id,s){const extent=id.includes('halo')?350:200;const f=el('filter',{id,filterUnits:'userSpaceOnUse',x:-extent,y:-extent,width:extent*2,height:extent*2,'color-interpolation-filters':'sRGB'},defs);return el('feGaussianBlur',{stdDeviation:s},f)}
+const objects=spots.map(([x,y,r],i)=>{
+const clip=el('clipPath',{id:`im-clip-${i}`},defs),clipPath=el('path',{},clip);
+const blur=filter(`im-soft-${i}`,0),haloBlur=filter(`im-halo-${i}`,30);
+const g=el('g',{},layer);
+const mask=el('mask',{id:'ring-hole',maskUnits:'userSpaceOnUse',x:-400,y:-400,width:800,height:800},defs);
+el('rect',{x:-400,y:-400,width:800,height:800,fill:'white'},mask);
+const hole=el('circle',{cx:0,cy:0,r:64,fill:'black'},mask);
+// The fixed opaque record covers the color field at its center.
+const echoes=Array.from({length:9},(_,j)=>el('use',{href:`#im-body-${i}`,opacity:.055,transform:`rotate(${j*3}) scale(${1+j*.018})`},g));
+const halo=el('use',{href:`#im-body-${i}`,filter:`url(#im-halo-${i})`,opacity:0},g);
+const soft=el('g',{filter:`url(#im-soft-${i})`},g);
+const body=el('g',{id:`im-body-${i}`,'clip-path':`url(#im-clip-${i})`},soft);
+const base=el('path',{fill:'#000000'},body);
+const colorStops=[];
+const patches=colors.map((color,j)=>{
+const gr=el('radialGradient',{id:`im-grad-${i}-${j}`},defs);
+el('stop',{offset:0,'stop-color':color,'stop-opacity':1},gr);
+el('stop',{offset:'.48','stop-color':color,'stop-opacity':.98},gr);
+el('stop',{offset:1,'stop-color':color,'stop-opacity':0},gr);
+colorStops.push(Array.from(gr.children));
+return el('ellipse',{fill:`url(#im-grad-${i}-${j})`},body);
+});
+const darks=[0,1].map(j=>{const gr=el('radialGradient',{id:`im-dark-${i}-${j}`},defs);el('stop',{offset:0,'stop-color':'#101115','stop-opacity':1},gr);el('stop',{offset:'.45','stop-color':'#101115','stop-opacity':.95},gr);el('stop',{offset:1,'stop-color':'#101115','stop-opacity':0},gr);return el('ellipse',{fill:`url(#im-dark-${i}-${j})`},body)});
+return {x,y,r,g,hole,echoes,clipPath,base,patches,colorStops,darks,halo,blur,haloBlur,vx:Math.cos(i*2.4+.4)*(23+i*3),vy:Math.sin(i*2.4+.4)*(23+i*3)};
+});
+const rig=el('g',{'aria-label':'旋转的黑胶唱片与唱臂'},svg);
+const metal=el('linearGradient',{id:'vinyl-metal',x1:0,y1:0,x2:1,y2:1},defs);
+[['0%','#42494d'],['20%','#b2b9bd'],['34%','#f4f5ef'],['49%','#9aa2a5'],['72%','#d9deda'],['100%','#626b70']].forEach(([offset,color])=>el('stop',{offset,'stop-color':color},metal));
+el('circle',{r:68,fill:'#222321',stroke:'#85867e','stroke-width':1},rig);
+const disc=el('g',{},rig);
+el('circle',{r:65.5,fill:'#101112'},disc);
+for(let r=26;r<64;r+=1.65)el('circle',{r,fill:'none',stroke:r%3<1.5?'#303234':'#232527','stroke-width':.55},disc);
+// Uneven sheen and short groove highlights make the rotation visible.
+el('path',{d:'M 0 0 L 23 -60 A 64 64 0 0 1 49 -42 Z',fill:'#bfc4ca',opacity:.075},disc);
+el('path',{d:'M 0 0 L -32 55 A 64 64 0 0 1 -52 37 Z',fill:'#bfc4ca',opacity:.055},disc);
+for(let r=35;r<62;r+=5)el('path',{d:`M ${r*.707} ${-r*.707} A ${r} ${r} 0 0 1 ${r*.94} ${-r*.342}`,fill:'none',stroke:'#626567','stroke-width':.65,opacity:.58},disc);
+el('circle',{r:22,fill:'#a82932'},disc);
+el('circle',{r:20.5,fill:'none',stroke:'#c75b60','stroke-width':.4},disc);
+el('circle',{r:9,fill:'none',stroke:'#7d2028','stroke-width':.45},disc);
+const labelLines=[['MOMENT RECORDS',-12,3.1],['STEREO • SIDE A',-8,1.9],['IN THE MOMENT',8,2.6],['UNPLANNED / VOL. 01',11.5,1.8],['33⅓ RPM • MR–001',15,1.65]];
+labelLines.forEach(([text,y,size])=>{const tx=el('text',{x:0,y,'text-anchor':'middle',fill:'#351416','font-family':'Arial, sans-serif','font-size':size,'letter-spacing':'.15'},disc);tx.textContent=text});
+el('circle',{r:4,fill:'#30312e'},rig);
+el('circle',{r:2,fill:'#d9dad2'},rig);
+const arm=el('g',{},rig);
+el('circle',{cx:104,cy:-88,r:14,fill:'#292b29',stroke:'#b6b7ad','stroke-width':1},arm);
+el('circle',{cx:104,cy:-88,r:8,fill:'url(#vinyl-metal)'},arm);
+el('path',{d:'M 106 -85 L 87 6 Q 85 16 77 22 L 50 40',fill:'none',stroke:'#000000','stroke-width':8,opacity:.18,'stroke-linecap':'round',transform:'translate(2 3)'},arm);
+el('path',{d:'M 104 -88 L 85 4 Q 83 14 75 20 L 48 38',fill:'none',stroke:'url(#vinyl-metal)','stroke-width':6,'stroke-linecap':'round','stroke-linejoin':'round'},arm);
+el('path',{d:'M 103 -88 L 84 4 Q 82 13 74 19 L 48 37',fill:'none',stroke:'#e7e6de','stroke-width':1.2,opacity:.8},arm);
+el('rect',{x:98,y:-112,width:13,height:20,rx:3,fill:'#3a3c38',stroke:'#a6a89f','stroke-width':1,transform:'rotate(12 104 -88)'},arm);
+el('rect',{x:42,y:27,width:11,height:23,rx:2,fill:'#242623',stroke:'#c4c7c3','stroke-width':.8,transform:'rotate(54 48 38)'},arm);
+el('line',{x1:43,y1:42,x2:40,y2:45,stroke:'#e3e0d5','stroke-width':1.6},arm);
+
+el('line',{x1:102,y1:-99,x2:108,y2:-99,stroke:'#d2d4cd','stroke-width':.65},arm);
+
+let paused=matchMedia('(prefers-reduced-motion: reduce)').matches,time=0,last=0;
+const toggle=root.querySelector('.motion-toggle');
+function updateToggle(){toggle.textContent='';toggle.setAttribute('aria-label',paused?'继续动画':'暂停动画');toggle.setAttribute('aria-pressed',String(paused))}
+toggle.addEventListener('click',()=>{paused=!paused;updateToggle();save()});updateToggle();
+function labels(){}
+const attributeCache=new WeakMap();
+function setAttr(node,key,value){value=String(value);let cache=attributeCache.get(node);if(!cache){cache={};attributeCache.set(node,cache)}if(cache[key]!==value){node.setAttribute(key,value);cache[key]=value}}
+function draw(t){
+setAttr(rig,'transform','translate(380 240)');
+setAttr(disc,'transform',`rotate(${(t*(360/7))%360})`);
+const room=shown.room/100,open=1-shown.intervention/100,diversity=1-shown.filtering/100,present=1-shown.lookback/100;
+const fadeProgress=clamp((room-.18)/.27);
+const lowBlackWeight=1-fadeProgress*fadeProgress*(3-2*fadeProgress);
+const blendBlack=(previous,lowValue)=>previous+(lowValue-previous)*lowBlackWeight;
+objects.forEach((o,i)=>{
+const phase=t*(1.7+i*.17+present*.35),size=1.12+room*.48+.112*Math.pow(clamp((room-.2)/.8),2)*(3-2*clamp((room-.2)/.8)),d=shape(o.r,i,phase);
+setAttr(o.hole,'r',65/size);
+o.echoes.forEach((e,j)=>{setAttr(e,'transform',`rotate(${(j+1)*(2.5+room*1.3)+Math.sin(t*.8+j*.25)*3}) scale(${1+(j+1)*(.012+room*.008)})`);setAttr(e,'opacity',.045+room*.016)});
+setAttr(o.clipPath,'d',d);setAttr(o.base,'d',d);setAttr(o.base,'opacity',blendBlack(Math.pow(1-room,1.3),Math.pow(1-Math.pow(room,2.2),1.1)));
+setAttr(o.g,'transform',`translate(${o.x} ${o.y}) rotate(${Math.sin(t*.55+i)*17}) scale(${size})`);
+setAttr(o.blur,'stdDeviation',(Math.pow(room,1.15)*10+room*open*2).toFixed(2));
+setAttr(o.g,'opacity',blendBlack(1-room*.1,1-Math.pow(room,2)*.1));setAttr(o.halo,'opacity',(room*.95).toFixed(2));setAttr(o.haloBlur,'stdDeviation',16+room*49);
+const palette=paletteAt(diversity);
+o.patches.forEach((p,j)=>{
+o.colorStops[j].forEach(stop=>setAttr(stop,'stop-color',palette[j]));
+const a=[2.9,2.0,.5,-.55,-1.65,-2.55][j]+.42*Math.sin(t*.31+j*1.3)+diversity*.55*Math.sin(j*1.7),distance=o.r*(.65+.12*Math.sin(t*.6+j));
+setAttr(p,'cx',Math.cos(a)*distance);setAttr(p,'cy',Math.sin(a)*distance);
+setAttr(p,'rx',o.r*(.87+.1*Math.sin(t*.24+j)));setAttr(p,'ry',o.r*(.78+.11*Math.sin(t*.27+j+i)));
+const onset=[0,.05,.23,.39,.56,.74][j];const strength=j===0?(.55+room*.45):clamp((diversity-onset)/.2);
+setAttr(p,'opacity',strength*clamp(room*4));
+});
+const darkFade=clamp((room-.75)/.25);
+const secondDarkWeight=1-darkFade*darkFade*(3-2*darkFade);
+o.darks.forEach((p,j)=>{const a=t*(j?-.27:.23)+i*1.6+j*2.8;setAttr(p,'cx',Math.cos(a)*o.r*.84);setAttr(p,'cy',Math.sin(a)*o.r*.76);setAttr(p,'rx',o.r*(.7-room*.29)*(j?.8:1));setAttr(p,'ry',o.r*(.64-room*.21));setAttr(p,'opacity',blendBlack(room*(.95-room*.28),.98-.31*Math.pow(room,1.8))*(1-.27*Math.pow(clamp((room-.8)/.2),2))*(j===1?secondDarkWeight:1))});
+});
+}
+function save(){if(window.openai?.setWidgetState)window.openai.setWidgetState({modelContent:{sliders:{...state},black:'局部保留',variant:'唱片居中自转，唱臂固定，外围独立运动'},privateContent:{paused}}).catch(()=>{})}
+function restore(saved){const s=saved?.modelContent?.sliders;if(s)for(const k in state)if(Number.isFinite(s[k]))state[k]=Math.max(0,Math.min(100,s[k]));if(typeof saved?.privateContent?.paused==='boolean')paused=saved.privateContent.paused;Object.assign(shown,state);labels();updateToggle();draw(time)}
+// Adapter boundary: input values are normalized to 0–100 by the device bridge.
+function setValues(values){
+if(!values||typeof values!=='object')throw new TypeError('Expected slider values');
+const keys=['room','lookback','intervention','filtering'];
+for(const k of keys)if(k in values&&(typeof values[k]!=='number'||!Number.isFinite(values[k])))throw new TypeError(k+' must be a finite number');
+if('room' in values){state.room=Math.max(0,Math.min(100,values.room));for(const k of keys.slice(1))state[k]=100-state.room;}
+for(const k of keys.slice(1))if(k in values)state[k]=Math.max(0,Math.min(100,values[k]));
+return {...state};
+}
+window.intentionVisual=Object.freeze({setRoom:value=>setValues({room:value}),setValues,getValues:()=>({...state})});
+
+restore(window.openai?.widgetState);window.addEventListener('openai:set_globals',e=>{if(e.detail?.globals?.widgetState)restore(e.detail.globals.widgetState)});
+function move(dt){
+const o=objects[0];o.x=380+Math.sin(time*.57)*17+Math.sin(time*.91)*7;o.y=240+Math.cos(time*.63)*11+Math.sin(time*.42)*6;
+}
+function frame(now){const dt=last?Math.min((now-last)/1000,.08):0;last=now;if(!paused&&!document.hidden){time+=dt;move(dt)}for(const k in shown){shown[k]+=(state[k]-shown[k])*(1-Math.exp(-dt*9));if(Math.abs(state[k]-shown[k])<.01)shown[k]=state[k]}if(!document.hidden)draw(time);requestAnimationFrame(frame)}requestAnimationFrame(frame);
+})();
+</script>
+</div>
+<style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#f7f9fc}body{display:grid;place-items:center}#intention-ring{width:100%;border-radius:0}#intention-ring .art{width:100%;height:100vh;aspect-ratio:auto;transform:scale(.6);transform-origin:center center;overflow:visible}#intention-ring .footer{display:none}
+#usb-dock{position:fixed;right:0;bottom:0;width:190px;height:90px;display:flex;align-items:flex-end;justify-content:flex-end;padding:0 20px 20px;box-sizing:border-box;font:12px -apple-system,BlinkMacSystemFont,sans-serif}
+#usb-dock button{transform:translateX(180px);opacity:0;transition:transform .28s ease,opacity .2s ease;padding:12px 18px;border:1px solid #00000016;border-radius:24px;background:#ffffffbd;backdrop-filter:blur(15px);color:#585852;font:inherit;cursor:pointer;white-space:nowrap}
+#usb-dock:hover button,#usb-dock:focus-within button,#usb-dock.touch-open button{transform:translateX(0);opacity:1}#usb-dock [role=status]{position:absolute;bottom:74px;right:20px;width:240px;color:#6c6259;line-height:1.6;text-align:right;opacity:0}#usb-dock:hover [role=status],#usb-dock:focus-within [role=status]{opacity:1}
+</style><div id="usb-dock"><div role="status" aria-live="polite"></div><button type="button" aria-pressed="false">Connect USB</button></div><script>(()=>{
+let low=4095,high=0,lastRaw=null,lastAt=0,samples=[];
+try{const saved=JSON.parse(localStorage.getItem('intention-slider-calibration-v1'));if(saved&&Number.isFinite(saved.low)&&Number.isFinite(saved.high)&&Math.abs(saved.low-saved.high)>=100){low=saved.low;high=saved.high}}catch{}
+const dock=document.getElementById('usb-dock');
+const panel=document.createElement('div');panel.id='usb-calibration';panel.innerHTML='<button type="button" id="calibrate">Calibrate slider</button><div id="calibration-steps" hidden><span id="calibration-hint">Move the slider to the bottom, hold still, then record.</span><button type="button" id="capture-endpoint">Record bottom</button><button type="button" id="cancel-calibration">Cancel</button></div>';dock.appendChild(panel);
+let stage=0,pendingLow=null;
+const hint=panel.querySelector('#calibration-hint'),steps=panel.querySelector('#calibration-steps'),capture=panel.querySelector('#capture-endpoint');
+function normalize(raw){const fraction=Math.max(0,Math.min(1,(raw-low)/(high-low)));return fraction<=.015?0:fraction>=.985?100:fraction*100}
+window.ESP32_SERIAL_CONFIG={baudRate:115200,parse(line){const m=/^A0=(\d+)\s+position=\d+%$/.exec(line.trim());if(!m)return null;const raw=Number(m[1]);if(raw>4095)return null;lastRaw=raw;lastAt=performance.now();samples.push({raw,t:lastAt});samples=samples.filter(x=>lastAt-x.t<700);return {room:normalize(raw)}}};
+panel.querySelector('#calibrate').onclick=()=>{stage=1;pendingLow=null;steps.hidden=false;capture.textContent='Record bottom';hint.textContent='Move the slider to the bottom, hold still, then record.'};
+panel.querySelector('#cancel-calibration').onclick=()=>{stage=0;steps.hidden=true};
+capture.onclick=()=>{if(lastRaw===null||performance.now()-lastAt>1500){hint.textContent='Connect USB first and check that the slider is sending data.';return}const recent=samples.filter(x=>performance.now()-x.t<700).map(x=>x.raw).sort((a,b)=>a-b);if(recent.length<3||recent.at(-1)-recent[0]>80){hint.textContent='Hold the slider still for one second, then record.';return}const value=recent[Math.floor(recent.length/2)];if(stage===1){pendingLow=value;stage=2;capture.textContent='Record top';hint.textContent='Move the slider to the top, hold still, then record.';return}if(Math.abs(value-pendingLow)<100){hint.textContent='Endpoints are too close. Move to the opposite end, then record.';return}low=pendingLow;high=value;try{localStorage.setItem('intention-slider-calibration-v1',JSON.stringify({low,high}))}catch{}window.intentionVisual.setRoom(normalize(lastRaw));steps.hidden=true;stage=0;panel.querySelector('#calibrate').textContent='Recalibrate';};
+})();
+</script><script>(()=>{
+const dock=document.querySelector('#usb-dock'),button=dock.querySelector(':scope > button'),status=dock.querySelector('[role=status]');
+// Match these to the existing ESP32 firmware before using the device.
+const config=window.ESP32_SERIAL_CONFIG;
+let port=null,reader=null,reading=null,busy=false,stopping=false,pointer=false;
+function update(){button.textContent=busy?'Connecting…':port?'Disconnect USB':'Connect USB';button.disabled=busy;button.setAttribute('aria-pressed',String(!!port));}
+dock.addEventListener('pointerenter',()=>pointer=true);
+dock.addEventListener('pointerleave',()=>{pointer=false;if(dock.contains(document.activeElement))document.activeElement.blur();dock.classList.remove('touch-open')});
+dock.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&!dock.classList.contains('touch-open')){dock.classList.add('touch-open');e.preventDefault()}});
+async function close(){stopping=true;try{await reader?.cancel();await reading;if(port)await port.close()}finally{reader=null;reading=null;port=null;stopping=false;update()}}
+async function read(active){let buffer='',decoder=new TextDecoder();try{reader=active.readable.getReader();while(!stopping){const {value,done}=await reader.read();if(done)break;buffer+=decoder.decode(value,{stream:true});let end;while((end=buffer.indexOf('\n'))>=0){const line=buffer.slice(0,end).trim();buffer=buffer.slice(end+1);if(!line)continue;try{const values=config.parse(line);if(values){window.intentionVisual.setValues(values);status.textContent=''}}catch{status.textContent='USB 已连接，数据格式不匹配。'}}if(buffer.length>8192){buffer='';status.textContent='未收到完整的数据行。'}}}catch(e){if(!stopping)status.textContent='USB 连接中断。'}finally{reader?.releaseLock();reader=null}}
+button.addEventListener('click',async()=>{if(busy)return;if(port){busy=true;button.disabled=true;try{await close();status.textContent=''}catch{status.textContent='断开失败，请拔出 USB。'}finally{busy=false;update()}return;}if(!config){status.textContent='等待匹配原音乐 demo 的串口格式。';return;}if(!navigator.serial){status.textContent='请在 Chrome 或 Edge 中打开此页面。';return;}busy=true;status.textContent='';update();try{const selected=await navigator.serial.requestPort();await selected.open({baudRate:config.baudRate});port=selected;reading=read(selected);reading.then(async()=>{if(!stopping&&port===selected){try{await selected.close()}catch{}port=null;update()}});}catch(e){if(e.name!=='NotFoundError')status.textContent='无法连接。请先断开音乐 demo 的 USB，再重试。';}finally{busy=false;update();if(!pointer)button.blur()}});
+update();
+})();
+</script><style>
+#usb-dock{width:260px;height:130px;flex-wrap:wrap;gap:8px;align-content:flex-end}
+#usb-calibration{width:100%;text-align:right;opacity:0;pointer-events:none;transition:opacity .2s}
+#usb-dock:hover #usb-calibration,#usb-dock:focus-within #usb-calibration{opacity:1;pointer-events:auto}
+#usb-calibration button{padding:7px 12px;font-size:11px}
+#calibration-steps{position:absolute;right:20px;bottom:122px;width:240px;background:#f7f9fcf5;border:1px solid #0001;border-radius:12px;padding:16px;line-height:1.6}
+#calibration-hint{display:block;margin-bottom:10px}#usb-dock [role=status]{bottom:120px}
+</style></body></html>

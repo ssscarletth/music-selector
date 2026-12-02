@@ -1,0 +1,16 @@
+Saved version — 2026-12-02
+
+Music demo: index.html
+Record visual: visual/index.html
+
+Both use ESP32 USB serial at 115200 baud. Expected line: A0=2410  position=58%.
+Use Chrome or Edge. Disconnect USB in one page before connecting the other.
+Each page saves its own bottom/top calibration in browser local storage.
+A new browser, site address, or cleared storage requires calibration again.
+Do not run the old Python serial bridge or Arduino Serial Monitor while connected.
+
+Visual: centered spinning record; 60% overall scale; pale blue #F7F9FC;
+original soft contour and drift; outer size expanded slightly; maximum extra
+expansion 7%; second dark patch fades out from room 75 to 100.
+Music: current room mapping, retained tracks, language glyphs with preference
+highlight, enlarged language picker, direct USB and calibration.
